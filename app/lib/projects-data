@@ -1,0 +1,169 @@
+// lib/projects-data.ts
+// Fotoğraflarını public/images/projects/{slug}/{filename} klasörüne koy
+// Her projeye ait görseller o proje klasöründe yer alıyor
+
+export interface Project {
+  id: string;
+  slug: string;           // URL hash için: #kucukcekmece-villa
+  title: string;
+  location: string;
+  year: string;
+  description: string;
+  tags: string[];
+  coverImage: string;     // public/ altındaki yol
+  images: string[];       // tüm fotoğraflar
+  featured?: boolean;
+}
+
+export interface Brand {
+  slug: string;
+  name: string;
+  category: string;
+  description: string;
+}
+
+export const brands: Record<string, Brand> = {
+  "prodekor": {
+    slug: "prodekor",
+    name: "Prodekor",
+    category: "Alçı Sistemleri",
+    description: "İç mekân alçı sistemleri, duvar ve tavan kaplamalarında gerçekleştirilen projeler.",
+  },
+  "masif-prekast": {
+    slug: "masif-prekast",
+    name: "Masif Prekast",
+    category: "Klasik Prekast",
+    description: "Köprü, bina ve altyapı projelerinde uygulanan masif prekast çözümleri.",
+  },
+  "hafif-prekast": {
+    slug: "hafif-prekast",
+    name: "Hafifletilmiş Prekast",
+    category: "Ar-Ge Ürünü",
+    description: "Özgün hafifletilmiş prekast sistemimizin saha uygulamaları.",
+  },
+  "pro-levha": {
+    slug: "pro-levha",
+    name: "Pro Levha",
+    category: "Cephe Sistemleri",
+    description: "Pro Levha ile tamamlanan cephe kaplama ve renovasyon projeleri.",
+  },
+};
+
+export const projects: Record<string, Project[]> = {
+  "prodekor": [
+    {
+      id: "prd-1",
+      slug: "kucukcekmece-villa",
+      title: "Küçükçekmece Villa Projesi",
+      location: "İstanbul",
+      year: "2024",
+      description: "150 m² alında tavan ve duvar alçı uygulaması. Özel desen ve kornişlerle tamamlanan yüksek kaliteli iç mekan.",
+      tags: ["Villa", "Tavan Alçı", "Desen"],
+      coverImage: "/images/projects/prodekor/kucukcekmece-villa/cover.jpg",
+      images: [
+        "/images/projects/prodekor/kucukcekmece-villa/1.jpg",
+        "/images/projects/prodekor/kucukcekmece-villa/2.jpg",
+        "/images/projects/prodekor/kucukcekmece-villa/3.jpg",
+        "/images/projects/prodekor/kucukcekmece-villa/4.jpg",
+      ],
+      featured: true,
+    },
+    {
+      id: "prd-2",
+      slug: "besiktas-ofis",
+      title: "Beşiktaş Ofis Kompleksi",
+      location: "İstanbul",
+      year: "2024",
+      description: "3.200 m² ofis alanında alçı bölme duvar ve asma tavan uygulaması.",
+      tags: ["Ofis", "Asma Tavan", "Bölme Duvar"],
+      coverImage: "/images/projects/prodekor/besiktas-ofis/cover.jpg",
+      images: [
+        "/images/projects/prodekor/besiktas-ofis/1.jpg",
+        "/images/projects/prodekor/besiktas-ofis/2.jpg",
+        "/images/projects/prodekor/besiktas-ofis/3.jpg",
+      ],
+      featured: true,
+    },
+    {
+      id: "prd-3",
+      slug: "ankara-konut",
+      title: "Ankara Konut Projesi",
+      location: "Ankara",
+      year: "2023",
+      description: "Toplu konut projesinde 80 daire için alçı uygulama.",
+      tags: ["Konut", "Toplu Yapı"],
+      coverImage: "/images/projects/prodekor/ankara-konut/cover.jpg",
+      images: [
+        "/images/projects/prodekor/ankara-konut/1.jpg",
+        "/images/projects/prodekor/ankara-konut/2.jpg",
+      ],
+    },
+    {
+      id: "prd-4",
+      slug: "izmir-otel",
+      title: "İzmir Butik Otel",
+      location: "İzmir",
+      year: "2023",
+      description: "32 odalı butik otelde dekoratif alçı ve tavan çalışması.",
+      tags: ["Otel", "Dekoratif Alçı"],
+      coverImage: "/images/projects/prodekor/izmir-otel/cover.jpg",
+      images: [
+        "/images/projects/prodekor/izmir-otel/1.jpg",
+        "/images/projects/prodekor/izmir-otel/2.jpg",
+        "/images/projects/prodekor/izmir-otel/3.jpg",
+      ],
+    },
+  ],
+  "masif-prekast": [
+    {
+      id: "mp-1",
+      slug: "bursa-kopru",
+      title: "Bursa Köprü Projesi",
+      location: "Bursa",
+      year: "2024",
+      description: "240 adet masif prekast kirişin üretim ve montajı.",
+      tags: ["Köprü", "Altyapı"],
+      coverImage: "/images/projects/masif-prekast/bursa-kopru/cover.jpg",
+      images: [
+        "/images/projects/masif-prekast/bursa-kopru/1.jpg",
+        "/images/projects/masif-prekast/bursa-kopru/2.jpg",
+      ],
+      featured: true,
+    },
+  ],
+  "hafif-prekast": [
+    {
+      id: "hp-1",
+      slug: "gebze-fabrika",
+      title: "Gebze Fabrika Çatısı",
+      location: "Kocaeli",
+      year: "2024",
+      description: "18.000 m² fabrika alanında hafifletilmiş prekast döşeme uygulaması.",
+      tags: ["Endüstriyel", "Çatı", "Döşeme"],
+      coverImage: "/images/projects/hafif-prekast/gebze-fabrika/cover.jpg",
+      images: [
+        "/images/projects/hafif-prekast/gebze-fabrika/1.jpg",
+        "/images/projects/hafif-prekast/gebze-fabrika/2.jpg",
+        "/images/projects/hafif-prekast/gebze-fabrika/3.jpg",
+      ],
+      featured: true,
+    },
+  ],
+  "pro-levha": [
+    {
+      id: "pl-1",
+      slug: "kadikoy-plaza",
+      title: "Kadıköy Plaza Cephesi",
+      location: "İstanbul",
+      year: "2024",
+      description: "12 katlı plaza binasında Pro Levha cephe kaplama uygulaması.",
+      tags: ["Plaza", "Cephe", "Renovasyon"],
+      coverImage: "/images/projects/pro-levha/kadikoy-plaza/cover.jpg",
+      images: [
+        "/images/projects/pro-levha/kadikoy-plaza/1.jpg",
+        "/images/projects/pro-levha/kadikoy-plaza/2.jpg",
+      ],
+      featured: true,
+    },
+  ],
+};

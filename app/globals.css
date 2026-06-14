@@ -3,6 +3,14 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  --color-primary: #1f2937;
+  --color-secondary: #374151;
+  --color-accent: #d4a017;
+  --color-background: #f8f9fa;
+  --color-text: #111827;
+
+  
 }
 
 @theme inline {
