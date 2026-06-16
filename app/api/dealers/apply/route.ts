@@ -2,33 +2,34 @@
 import { NextRequest, NextResponse } from "next/server";
 import { MongoClient, ServerApiVersion } from "mongodb";
 
-// ─── MongoDB bağlantısı (connection pool) ─────────────────────────────────────
-const MONGODB_URI = process.env.MONGODB_URI as string;
-const DB_NAME = process.env.MONGODB_DB_NAME ?? "insaat_db";
+// ─── MongoDB bağlantısı (lazy, build-safe) ─────────────────────────────────────
 const COLLECTION = "dealer_applications";
 
-if (!MONGODB_URI) {
-  throw new Error("MONGODB_URI environment variable tanımlı değil.");
-}
-
-// Next.js dev modunda hot-reload sırasında bağlantı birikmesini önler
 declare global {
   // eslint-disable-next-line no-var
   var _mongoClient: MongoClient | undefined;
 }
 
-const client =
-  globalThis._mongoClient ??
-  new MongoClient(MONGODB_URI, {
-    serverApi: {
-      version: ServerApiVersion.v1,
-      strict: true,
-      deprecationErrors: true,
-    },
-  });
+function getClient(): MongoClient {
+  const MONGODB_URI = process.env.MONGODB_URI as string;
+  if (!MONGODB_URI) {
+    throw new Error("MONGODB_URI environment variable tanımlı değil.");
+  }
+  if (!globalThis._mongoClient) {
+    globalThis._mongoClient = new MongoClient(MONGODB_URI, {
+      serverApi: {
+        version: ServerApiVersion.v1,
+        strict: true,
+        deprecationErrors: true,
+      },
+    });
+  }
+  return globalThis._mongoClient;
+}
 
-if (process.env.NODE_ENV !== "production") {
-  globalThis._mongoClient = client;
+function getDB() {
+  const dbName = process.env.MONGODB_DB_NAME ?? "insaat_db";
+  return getClient().db(dbName);
 }
 
 // ─── Validation ───────────────────────────────────────────────────────────────
@@ -69,9 +70,9 @@ export async function POST(req: NextRequest) {
     }
 
     // MongoDB'ye kayıt
+    const client = getClient();
     await client.connect();
-    const db = client.db(DB_NAME);
-    const collection = db.collection(COLLECTION);
+    const collection = getDB().collection(COLLECTION);
 
     const document = {
       fullName: body.fullName!.trim(),
@@ -112,9 +113,9 @@ export async function GET(req: NextRequest) {
   }
 
   try {
+    const client = getClient();
     await client.connect();
-    const db = client.db(DB_NAME);
-    const applications = await db
+    const applications = await getDB()
       .collection(COLLECTION)
       .find({})
       .sort({ appliedAt: -1 })
