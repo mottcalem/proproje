@@ -113,7 +113,7 @@ export default function FaqSection() {
                 (e.currentTarget.style.backgroundColor = "#C8964F")
               }
             >
-              Bize Ulaşın
+              <a href="#contact">Bize Ulaşın</a>
               <ArrowRight
                 size={15}
                 className="transition-transform duration-200 group-hover:translate-x-1"

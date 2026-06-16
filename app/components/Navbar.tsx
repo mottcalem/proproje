@@ -14,8 +14,8 @@ const navLinks = [
       { label: "Prodekor", href: "/services/prodekor", sub: "Alçı Sanatı" },
       { label: "Masif Prekast", href: "/services/masif-prekast", sub: "Klasik Prekast" },
       { label: "Hafifletilmiş Prekast", href: "/services/hafif-prekast", sub: "Ar-Ge Ürünü" },
-      { label: "Pro Piyer", href: "/services/pro-piyer", sub: "Cephe Sistemleri" },
-      { label: "Pro Levha", href: "/services/pro-levha", sub: "Cephe Kaplaması" },
+      { label: "Pro Piyer", href: "/services/propiyer", sub: "Cephe Sistemleri" },
+      { label: "Pro Levha", href: "/services/prolevha", sub: "Cephe Kaplaması" },
     ],
   },
   { label: "SSS", href: "/#faq" },
@@ -172,7 +172,7 @@ export default function Navbar() {
           {/* CTA + Hamburger */}
           <div className="flex items-center gap-3">
             <a
-              href="#iletisim"
+              href="#contact"
               className="hidden md:inline-flex items-center gap-2 px-5 py-2 text-xs font-bold uppercase tracking-widest transition-colors duration-200"
               style={{ backgroundColor: "#C8964F", color: "#1C1F24" }}
               onMouseEnter={(e) =>

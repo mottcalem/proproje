@@ -41,7 +41,7 @@ const catalogs = [
     badge: "Yeni",
   },
   {
-    id: "pro-piyer",
+    id: "propiyer",
     icon: PanelTop,
     brand: "Pro Piyer",
     category: "Cephe Sistemleri",

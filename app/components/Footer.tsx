@@ -17,7 +17,7 @@ const brands = [
   { icon: Layers, name: "Prodekor", sub: "Alçı Sistemleri", href: "#prodekor" },
   { icon: Blocks, name: "Masif Prekast", sub: "Klasik Prekast", href: "#masif-prekast" },
   { icon: Feather, name: "Hafifletilmiş Prekast", sub: "Ar-Ge Ürünü", href: "#hafif-prekast", badge: true },
-  { icon: PanelTop, name: "Pro Levha", sub: "Cephe Sistemleri", href: "#pro-levha" },
+  { icon: PanelTop, name: "Pro Levha", sub: "Cephe Sistemleri", href: "#prolevha" },
 ];
 
 const quickLinks = [

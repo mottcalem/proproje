@@ -47,7 +47,7 @@ const services = [
     badge: null,
   },
   {
-    id: "hafifletilmis-prekast",
+    id: "hafif-prekast",
     icon: Feather,
     tag: "Yenilikçi Prekast",
     name: "Hafifletilmiş Prekast",
@@ -63,7 +63,7 @@ const services = [
     badge: "Özel Geliştirme",
   },
   {
-    id: "pro-piyer",
+    id: "propiyer",
     icon: ChartBar,
     tag: "Hızlı piyer",
     name: "Propiyer",
@@ -79,7 +79,7 @@ const services = [
     badge: "Ar-Ge Ürünü",
   },
   {
-    id: "pro-levha",
+    id: "prolevha",
     icon: PanelTop,
     tag: "Cephe Sistemleri",
     name: "Pro Levha",

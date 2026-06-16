@@ -41,8 +41,8 @@ export const brands: Record<string, Brand> = {
     category: "Ar-Ge Ürünü",
     description: "Özgün hafifletilmiş prekast sistemimizin saha uygulamaları.",
   },
-  "pro-levha": {
-    slug: "pro-levha",
+  "prolevha": {
+    slug: "prolevha",
     name: "Pro Levha",
     category: "Cephe Sistemleri",
     description: "Pro Levha ile tamamlanan cephe kaplama ve renovasyon projeleri.",
@@ -149,7 +149,7 @@ export const projects: Record<string, Project[]> = {
       featured: true,
     },
   ],
-  "pro-levha": [
+  "prolevha": [
     {
       id: "pl-1",
       slug: "kadikoy-plaza",
@@ -158,10 +158,10 @@ export const projects: Record<string, Project[]> = {
       year: "2024",
       description: "12 katlı plaza binasında Pro Levha cephe kaplama uygulaması.",
       tags: ["Plaza", "Cephe", "Renovasyon"],
-      coverImage: "/images/projects/pro-levha/kadikoy-plaza/cover.jpg",
+      coverImage: "/images/projects/prolevha/kadikoy-plaza/cover.jpg",
       images: [
-        "/images/projects/pro-levha/kadikoy-plaza/1.jpg",
-        "/images/projects/pro-levha/kadikoy-plaza/2.jpg",
+        "/images/projects/prolevha/kadikoy-plaza/1.jpg",
+        "/images/projects/prolevha/kadikoy-plaza/2.jpg",
       ],
       featured: true,
     },
