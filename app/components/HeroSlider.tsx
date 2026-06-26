@@ -8,6 +8,16 @@ import Image from "next/image";
 // imgSrc: /images/slide-1.jpg gibi public klasöründeki fotoğraflarını ekle
 const slides = [
   {
+    id: 4,
+    imgSrc: "/images/slides/slide-4.jpg",
+    eyebrow: "Bayilik Fırsatı",
+    headline: "Bayi Ağımıza\nKatılın.",
+    sub: "Türkiye genelinde büyüyen bayi ağımızda bölgesel münhasır satış hakkıyla yer alın.",
+    cta: { label: "Başvur", href: "/dealership" },
+    ctaSecondary: { label: "Detaylı Bilgi", href: "#hakkimizda" },
+    accentLine: "2+ Aktif Bayi · 81 İl Hedefi",
+  },
+  {
     id: 1,
     imgSrc: "/images/slides/slide-1.jpg",
     eyebrow: "30+ Yıllık Deneyim",
@@ -37,16 +47,7 @@ const slides = [
     ctaSecondary: null,
     accentLine: "Özel Geliştirme Ürünü",
   },
-  {
-    id: 4,
-    imgSrc: "/images/slides/slide-4.jpg",
-    eyebrow: "Bayilik Fırsatı",
-    headline: "Bayi Ağımıza\nKatılın.",
-    sub: "Türkiye genelinde büyüyen bayi ağımızda bölgesel münhasır satış hakkıyla yer alın.",
-    cta: { label: "Başvur", href: "/dealership" },
-    ctaSecondary: { label: "Detaylı Bilgi", href: "#hakkimizda" },
-    accentLine: "2+ Aktif Bayi · 81 İl Hedefi",
-  },
+
 ];
 
 const AUTO_INTERVAL = 6000;
@@ -125,7 +126,7 @@ export default function HeroBanner() {
             className="absolute inset-0"
             style={{ backgroundColor: i % 2 === 0 ? "#22262C" : "#1A1D22" }}
           />
-          <Image src={s.imgSrc} alt={s.headline} fill className="object-cover" priority={i === 0} /> 
+          <Image src={s.imgSrc} alt={s.headline} fill className="object-cover" priority={i === 0} />
 
           {/* Overlay gradient */}
           <div
