@@ -1,5 +1,7 @@
 import HeroSlider from "./components/HeroSlider";
 import About from "./components/About";
+import ProjectGallery from "./components/ProjectGallery";
+import WorkAndReferences from "./components/WorkAndReferences";
 import Services from "./components/Services";
 import Faq from "./components/Faq";
 import Catalogs from "./components/Catalogs";
@@ -13,6 +15,8 @@ export default function Home() {
       
       <HeroSlider />
       <About />
+      <ProjectGallery />
+      <WorkAndReferences />
       <Services />
       <Faq />
       <Catalogs />

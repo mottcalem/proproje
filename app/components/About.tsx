@@ -45,7 +45,7 @@ function StatItem({
 }) {
   const count = useCounter(target, 1800, started);
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col items-center text-center sm:items-start sm:text-left">
       <span
         className="text-5xl font-black tracking-tight leading-none"
         style={{ color: "#C8964F" }}
@@ -109,9 +109,10 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="aboutus"
+    <section
+      id="aboutus"
       ref={sectionRef}
-      className="relative overflow-hidden "
+      className="relative overflow-hidden"
       style={{ backgroundColor: "#1C1F24" }}
     >
       {/* Subtle concrete texture overlay */}
@@ -124,7 +125,7 @@ export default function AboutSection() {
 
       {/* Vertical EST label — signature element */}
       <div
-        className="absolute left-0 top-0 bottom-0 w-12 flex items-center justify-center "
+        className="absolute left-0 top-0 bottom-0 hidden w-12 md:flex items-center justify-center"
         style={{ borderRight: "1px solid #2E3138" }}
       >
         <span
@@ -139,8 +140,8 @@ export default function AboutSection() {
         </span>
       </div>
 
-      <div className="mx-auto w-7xl z-10">
-        <div className="ml-12 px-8 md:px-16 py-24 max-w-7xl">
+      <div className="relative z-10 mx-auto w-full max-w-7xl">
+        <div className="ml-0 px-4 py-16 sm:px-6 sm:py-20 md:ml-12 md:px-8 md:py-24 lg:px-16">
           {/* ── Top eyebrow ── */}
           <div className="flex items-center gap-3 mb-8">
             <HardHat size={18} style={{ color: "#C8964F" }} />
@@ -158,7 +159,7 @@ export default function AboutSection() {
             {/* LEFT — headline + stats */}
             <div>
               <h2
-                className="text-5xl md:text-6xl font-black leading-[1.05] tracking-tight mb-6"
+                className="mb-6 text-4xl font-black leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl"
                 style={{ color: "#F0EDE8" }}
               >
                 Temelden
@@ -170,7 +171,7 @@ export default function AboutSection() {
 
 
               <h2
-                className="text-2xl md:text-2xl font-black leading-[1.05] tracking-tight mb-6"
+                className="mb-6 text-xl font-black leading-[1.2] tracking-tight sm:text-2xl"
                 style={{ color: "#F0EDE8" }}
               >
                 YILLARI KAPLAYAN KALİTE VE SANAT
@@ -178,14 +179,14 @@ export default function AboutSection() {
 
 
               <p
-                className="text-base leading-relaxed mb-2 max-w-md"
+                className="mb-2 max-w-md text-base leading-relaxed"
                 style={{ color: "#8A8F98" }}
               >
                 1983 yılında başladık deneyimlerimize...
               </p>
 
               <p
-                className="text-base leading-relaxed mb-10 max-w-md"
+                className="mb-10 max-w-md text-base leading-relaxed"
                 style={{ color: "#8A8F98" }}
               >
                 Alçıya kalite kattık, sanatla tasarladık ve birçok projelerimizi başarıyla tasarlayıp uyguladık.
@@ -196,7 +197,7 @@ export default function AboutSection() {
 
               {/* Stats row */}
               <div
-                className="grid grid-cols-3 gap-8 py-8 border-t border-b"
+                className="grid grid-cols-1 gap-6 border-t border-b py-8 sm:grid-cols-3 sm:gap-8"
                 style={{ borderColor: "#2E3138" }}
               >
                 <StatItem
@@ -235,8 +236,9 @@ export default function AboutSection() {
               </ul>
 
               {/* CTA */}
-              <button
-                className="group mt-10 inline-flex items-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-widest transition-all duration-200"
+              <a
+                href="#services"
+                className="group mt-10 inline-flex w-full items-center justify-center gap-2 px-6 py-3 text-sm font-bold uppercase tracking-widest transition-all duration-200 sm:w-auto sm:justify-start"
                 style={{
                   backgroundColor: "#C8964F",
                   color: "#1C1F24",
@@ -248,19 +250,19 @@ export default function AboutSection() {
                   (e.currentTarget.style.backgroundColor = "#C8964F")
                 }
               >
-                <a href="#services">Projelerimizi Keşfet</a>
+                Projelerimizi Keşfet
                 <ArrowRight
                   size={16}
                   className="transition-transform duration-200 group-hover:translate-x-1"
                 />
-              </button>
+              </a>
             </div>
 
             {/* RIGHT — visual card stack + values */}
             <div className="flex flex-col gap-6">
 
               <div
-                className="relative w-full aspect-[4/3] overflow-hidden"
+                className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10]"
                 style={{ backgroundColor: "#2E3138" }}
               >
                 {/* Replace this div with <Image src="..." fill alt="..." /> */}
@@ -279,7 +281,7 @@ export default function AboutSection() {
 
                 {/* Floating badge */}
                 <div
-                  className="absolute bottom-4 left-4 px-4 py-2 flex items-center gap-2"
+                  className="absolute bottom-4 left-4 right-4 flex items-center gap-2 px-4 py-2 sm:right-auto"
                   style={{ backgroundColor: "#1C1F24", border: "1px solid #2E3138" }}
                 >
                   <Users size={14} style={{ color: "#C8964F" }} />
@@ -297,7 +299,7 @@ export default function AboutSection() {
                 {values.map(({ icon: Icon, title, desc }) => (
                   <div
                     key={title}
-                    className="flex gap-4 p-5 transition-colors duration-200"
+                    className="flex flex-col gap-4 p-5 transition-colors duration-200 sm:flex-row"
                     style={{
                       backgroundColor: "#22262C",
                       border: "1px solid #2E3138",
