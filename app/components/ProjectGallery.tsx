@@ -1,7 +1,6 @@
-import { promises as fs } from "fs";
+import { promises as fs, type Dirent } from "fs";
 import path from "path";
 import ProjectGalleryClient from "./ProjectGalleryClient";
-import { Blocks, Building2, Factory, Layers, PanelsTopLeft } from "lucide-react";
 
 type BrandConfig = {
   title: string;
@@ -42,7 +41,16 @@ function isImageFile(fileName: string) {
 }
 
 async function collectImages(dirPath: string, relativeDir = ""): Promise<string[]> {
-  const entries = await fs.readdir(dirPath, { withFileTypes: true });
+  let entries: Dirent[];
+  try {
+    entries = await fs.readdir(dirPath, { withFileTypes: true });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") {
+      return [];
+    }
+    throw error;
+  }
+
   const images: string[] = [];
 
   for (const entry of entries) {
